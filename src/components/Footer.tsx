@@ -41,7 +41,7 @@ export default function Footer() {
               </svg>
             </a>
             <a
-              href="mailto:guy.stephane.waffo@forvismazars.com"
+              href="mailto:guywaffo@gmail.com"
               className="text-white/60 transition-colors hover:text-white"
               aria-label="Email"
             >

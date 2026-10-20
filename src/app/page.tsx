@@ -40,7 +40,7 @@ export default function Home() {
 
             <div className="mt-6 flex flex-wrap gap-3">
               <a
-                href="mailto:guy.stephane.waffo@forvismazars.com"
+                href="mailto:guywaffo@gmail.com"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-white/30 px-3 py-1.5 text-sm text-white/80 transition-colors hover:border-blue-300 hover:text-blue-600"
               >
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -185,8 +185,8 @@ export default function Home() {
             <div>
               <h3 className="mb-2 font-medium text-gray-900 dark:text-slate-100">Email</h3>
               <p className="text-sm text-gray-500 dark:text-slate-400">
-                <a href="mailto:guy.stephane.waffo@forvismazars.com" className="text-blue-600 hover:underline dark:text-blue-400">
-                  guy.stephane.waffo@forvismazars.com
+                <a href="mailto:guywaffo@gmail.com" className="text-blue-600 hover:underline dark:text-blue-400">
+                  guywaffo@gmail.com
                 </a>
               </p>
             </div>

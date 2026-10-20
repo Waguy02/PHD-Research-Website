@@ -149,7 +149,7 @@ export const teamMembers: TeamMember[] = [
     name: "Guy Stephane Waffo Dzuyo",
     role: "PhD Candidate",
     affiliation: "LORIA, CNRS, Universite de Lorraine / Forvis Mazars",
-    email: "guy.stephane.waffo@forvismazars.com",
+    email: "guywaffo@gmail.com",
     bio: "PhD candidate researching AI for financial auditing at the intersection of NLP and financial statement analysis. Focused on industry classification and fraud detection using multimodal LLMs.",
     isMainAuthor: true,
     image: "guy-profile.png",
