@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { papers } from "@/lib/data";
 import { useState } from "react";
+import PaperLinks from "@/components/PaperLinks";
+import AwardBadge from "@/components/AwardBadge";
 
 export default function PublicationsPage() {
   const [activeTag, setActiveTag] = useState<string>("all");
@@ -55,39 +57,28 @@ export default function PublicationsPage() {
         ) : (
           sorted.map((paper) => {
             return (
-              <Link
+              <div
                 key={paper.id}
-                href={`/publications/${paper.id}`}
-                className="card-hover block rounded-xl border border-gray-200 bg-white p-6 transition-colors dark:border-slate-800 dark:bg-slate-900"
+                className="card-hover relative block rounded-xl border border-gray-200 bg-white p-6 transition-colors dark:border-slate-800 dark:bg-slate-900"
               >
                 <div className="mb-3 flex flex-wrap items-center gap-2">
                   <span className="rounded bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
                     {paper.venue}
                   </span>
                   <span className="text-xs text-gray-400 dark:text-slate-500">{paper.year}</span>
+                  {paper.award && <AwardBadge award={paper.award} />}
                 </div>
-                <h2 className="mb-2 text-lg font-semibold text-gray-900 dark:text-slate-100">{paper.title}</h2>
+                <h2 className="mb-2 text-lg font-semibold text-gray-900 dark:text-slate-100">
+                  <Link href={`/publications/${paper.id}`} className="after:absolute after:inset-0">
+                    {paper.title}
+                  </Link>
+                </h2>
                 <p className="mb-3 text-sm text-gray-500 dark:text-slate-400">{paper.authors.join(", ")}</p>
                 <p className="mb-4 line-clamp-3 text-sm leading-relaxed text-gray-400 dark:text-slate-500">
                   {paper.abstract}
                 </p>
-                <div className="flex flex-wrap gap-3">
-                  {paper.links.map((link) => (
-                    <a
-                      key={link.label}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
-                    >
-                      {link.label}
-                      <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                      </svg>
-                    </a>
-                  ))}
-                </div>
-              </Link>
+                <PaperLinks paper={paper} />
+              </div>
             );
           })
         )}

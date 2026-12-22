@@ -1,6 +1,7 @@
 import Link from "next/link";
 import GLVisual from "./GLVisual";
 import Tabs from "./Tabs";
+import AwardBadge from "@/components/AwardBadge";
 
 const basePath = process.env.NODE_ENV === "production" ? "/PHD-Research-Website" : "";
 
@@ -15,6 +16,7 @@ export default function ForensicBenchLayout({ children }: { children: React.Reac
           <span className="rounded bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
             Published
           </span>
+          <AwardBadge award="Best Paper Award" />
         </div>
         <h1 className="mb-3 text-4xl font-bold tracking-tight sm:text-5xl">
           <span className="gradient-text">ForensicBench</span>

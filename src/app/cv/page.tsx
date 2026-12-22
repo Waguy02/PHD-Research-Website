@@ -25,7 +25,7 @@ export default function CVPage() {
         <div className="relative">
           <div className="absolute left-[19px] top-2 h-[calc(100%-1.5rem)] w-px bg-gray-200 dark:bg-slate-800" />
           <div className="space-y-6">
-            {timelineEvents.map((event, i) => {
+            {[...timelineEvents].reverse().map((event, i) => {
               const cfg = typeConfig[event.type] || typeConfig.milestone;
               return (
                 <div key={i} className="relative flex gap-5">

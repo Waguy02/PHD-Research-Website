@@ -1,10 +1,9 @@
 "use client";
 import { teamMembers } from "@/lib/data";
 
+const basePath = process.env.NODE_ENV === "production" ? "/PHD-Research-Website" : "";
+
 export default function TeamPage() {
-  const basePath = typeof window !== "undefined" && window.location.pathname.startsWith("/PHD-Research-Website")
-    ? "/PHD-Research-Website"
-    : "";
   return (
     <div className="mx-auto max-w-4xl px-6 py-16">
       <h1 className="mb-2 text-4xl font-bold tracking-tight">Research Team</h1>

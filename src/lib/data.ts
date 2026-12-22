@@ -9,6 +9,8 @@ export interface Paper {
   links: { label: string; url: string }[];
   keyResults?: string[];
   image?: string;
+  award?: string;
+  projectPage?: string;
 }
 
 export interface TeamMember {
@@ -117,6 +119,8 @@ export const papers: Paper[] = [
     title:
       "ForensicBench: Evaluating Agentic LLMs on Journal-Entry Fraud Detection",
     venue: "EMNLP 2026 Industry Track",
+    award: "Best Paper Award",
+    projectPage: "/forensicbench",
     year: 2026,
     tags: ["EMNLP", "fraud detection", "benchmark", "agentic LLMs"],
     authors: [
@@ -131,6 +135,14 @@ export const papers: Paper[] = [
       {
         label: "OpenReview",
         url: "https://openreview.net/forum?id=587",
+      },
+      {
+        label: "Code (GitHub)",
+        url: "https://github.com/WaguyMz/Forensic_Bench",
+      },
+      {
+        label: "Dataset (Hugging Face)",
+        url: "https://huggingface.co/datasets/WaguyMZ/ForensicBench",
       },
     ],
     keyResults: [
@@ -152,7 +164,7 @@ export const teamMembers: TeamMember[] = [
     email: "guywaffo@gmail.com",
     bio: "PhD candidate researching AI for financial auditing at the intersection of NLP and financial statement analysis. Focused on industry classification and fraud detection using multimodal LLMs.",
     isMainAuthor: true,
-    image: "guy-profile.png",
+    image: "guy-profile-2027.jpg",
   },
   {
     id: "christophe",
@@ -216,7 +228,7 @@ export const timelineEvents: TimelineEvent[] = [
   },
   {
     year: 2026,
-    title: "EMNLP 2026 Industry Track — ForensicBench",
+    title: "Best Paper Award — EMNLP 2026 Industry Track",
     description:
       "Published at EMNLP 2026 Industry Track: ForensicBench, the first benchmark for evaluating agentic LLMs on scheme-level journal-entry fraud detection.",
     type: "paper",

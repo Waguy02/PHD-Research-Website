@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { papers } from "@/lib/data";
 import { notFound } from "next/navigation";
+import PaperLinks from "@/components/PaperLinks";
+import AwardBadge from "@/components/AwardBadge";
 
 export function generateStaticParams() {
   return papers.map((paper) => ({ id: paper.id }));
@@ -56,25 +58,14 @@ export default async function PaperDetailPage({
             <span className="rounded bg-green-50 px-3 py-1 text-sm font-medium text-green-700 dark:bg-green-900/40 dark:text-green-400">
               {paper.year}
             </span>
+            {paper.award && <AwardBadge award={paper.award} />}
           </div>
           <h1 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">
             {paper.title}
           </h1>
           <p className="mb-6 text-base text-gray-500 dark:text-slate-400">{paper.authors.join(", ")}</p>
 
-          <div className="flex flex-wrap gap-2">
-            {paper.links.map((link) => (
-              <a
-                key={link.label}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:border-blue-300 hover:text-blue-700 dark:border-slate-800 dark:text-slate-400 dark:hover:border-blue-700 dark:hover:text-blue-400"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
+          <PaperLinks paper={paper} />
         </div>
 
         <section className="mb-10">

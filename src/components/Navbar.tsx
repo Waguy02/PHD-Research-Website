@@ -59,7 +59,7 @@ export default function Navbar() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={`${basePath}/images/guy-profile.png`}
+            src={`${basePath}/images/guy-profile-2027.jpg`}
             alt=""
             className="h-9 w-9 rounded-full object-cover object-top shadow-[0_2px_8px_rgba(0,10,30,0.6)] outline outline-1 -outline-offset-1 outline-white/20"
           />
