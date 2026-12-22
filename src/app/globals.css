@@ -108,19 +108,11 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Titles as in the slides: bold navy, with a short blue accent rule underneath */
+/* Titles: bold navy */
 @layer base {
   main h1:not(.hero-title) {
     color: var(--color-blue-800);
     letter-spacing: -0.01em;
-  }
-  main h1:not(.hero-title)::after {
-    content: "";
-    display: block;
-    width: 3.1rem;
-    height: 4px;
-    margin-top: 0.7rem;
-    background: var(--color-blue-600);
   }
   main h2 {
     color: var(--color-blue-800);
@@ -128,9 +120,6 @@ body {
   .dark main h1:not(.hero-title),
   .dark main h2 {
     color: #ffffff;
-  }
-  .dark main h1:not(.hero-title)::after {
-    background: var(--color-blue-400);
   }
 }
 
@@ -162,7 +151,6 @@ body {
 }
 .card-hover:hover {
   border-color: var(--card-hover-border);
-  box-shadow: 0 4px 12px rgba(0, 44, 86, 0.1);
 }
 
 /* Paper link underline effect */

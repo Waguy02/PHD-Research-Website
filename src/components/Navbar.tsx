@@ -48,20 +48,20 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 border-b-4 border-blue-600 bg-blue-800 transition-shadow ${
-        scrolled ? "shadow-lg" : "shadow-none"
+      className={`fixed top-0 left-0 right-0 z-50 border-b bg-white transition-colors dark:bg-slate-950 ${
+        scrolled ? "border-gray-200 dark:border-slate-800" : "border-transparent"
       }`}
     >
       <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
         <Link
           href="/"
-          className="flex items-center gap-3 text-lg font-semibold tracking-tight text-white transition-colors hover:text-blue-200"
+          className="flex items-center gap-3 text-lg font-semibold tracking-tight text-gray-900 transition-colors hover:text-blue-700 dark:text-slate-100 dark:hover:text-blue-400"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`${basePath}/images/guy-profile-2027.jpg`}
             alt=""
-            className="h-9 w-9 rounded-full object-cover object-top shadow-[0_2px_8px_rgba(0,10,30,0.6)] outline outline-1 -outline-offset-1 outline-white/20"
+            className="h-9 w-9 rounded-full object-cover object-top"
           />
           <span>G.S. Waffo Dzuyo</span>
         </Link>
@@ -71,10 +71,10 @@ export default function Navbar() {
           {navLinks.map((link) => {
             const isActive = itemActive(pathname, link);
             const linkClass = `relative text-sm font-medium transition-colors ${
-              isActive ? "text-white" : "text-white/70 hover:text-white"
+              isActive ? "text-blue-700 dark:text-blue-400" : "text-gray-500 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-100"
             }`;
             const underline = isActive && (
-              <span className="absolute -bottom-4 left-0 right-0 h-1 bg-white" />
+              <span className="absolute -bottom-2 left-0 right-0 h-px bg-current" />
             );
             if (!link.children) {
               return (
@@ -123,7 +123,7 @@ export default function Navbar() {
         {/* Mobile menu button */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="text-white/80 md:hidden hover:text-white"
+          className="text-gray-600 md:hidden hover:text-gray-900 dark:text-slate-300 dark:hover:text-white"
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
         >
@@ -159,13 +159,13 @@ export default function Navbar() {
           mobileOpen ? "max-h-[28rem] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        <div className="border-t border-blue-700 bg-blue-800 px-6 py-4 md:hidden">
+        <div className="border-t border-gray-200 bg-white dark:border-slate-800 dark:bg-slate-950 px-6 py-4 md:hidden">
           <div className="flex flex-col gap-2">
             {navLinks.map((link) => {
               const isActive = itemActive(pathname, link);
               const rowClass = (active: boolean) =>
                 `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                  active ? "bg-blue-700 text-white" : "text-white/80 hover:bg-blue-700 hover:text-white"
+                  active ? "bg-blue-50 text-blue-700 dark:bg-slate-800 dark:text-blue-400" : "text-gray-600 hover:bg-gray-50 dark:text-slate-300 dark:hover:bg-slate-800"
                 }`;
               return (
                 <div key={link.href} className="flex flex-col gap-1">
@@ -185,8 +185,8 @@ export default function Navbar() {
                 </div>
               );
             })}
-            <div className="flex items-center justify-between border-t border-blue-700 pt-3">
-              <span className="text-sm text-white/70">Theme</span>
+            <div className="flex items-center justify-between border-t border-gray-200 pt-3 dark:border-slate-800">
+              <span className="text-sm text-gray-500 dark:text-slate-400">Theme</span>
               <ThemeToggle />
             </div>
           </div>

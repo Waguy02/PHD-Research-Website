@@ -51,7 +51,7 @@ export default function PublicationsPage() {
         ))}
       </div>
 
-      <div className="space-y-6">
+      <div className="divide-y divide-gray-200 dark:divide-slate-800">
         {sorted.length === 0 ? (
           <p className="text-gray-400 dark:text-slate-500">No papers match the selected tag.</p>
         ) : (
@@ -59,7 +59,7 @@ export default function PublicationsPage() {
             return (
               <div
                 key={paper.id}
-                className="card-hover relative block rounded-xl border border-gray-200 bg-white p-6 transition-colors dark:border-slate-800 dark:bg-slate-900"
+                className="relative py-8"
               >
                 <div className="mb-3 flex flex-wrap items-center gap-2">
                   <span className="rounded bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
